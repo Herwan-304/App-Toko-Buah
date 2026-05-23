@@ -56,3 +56,38 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Run from GitHub (Codespaces / CI / Deploy)
+
+This repository includes configuration to run and deploy the application directly from GitHub:
+
+- **Devcontainer / Codespaces**: open the repository in GitHub Codespaces or VS Code Remote - Containers. A development container is provided at `.devcontainer/devcontainer.json` and will prepare PHP 8.2, Node 18, Composer, install dependencies and build assets.
+
+- **CI**: a GitHub Actions workflow at `.github/workflows/ci.yml` runs on `push` and `pull_request` to `main`. It installs PHP/Node dependencies, builds the frontend, and runs PHPUnit tests.
+
+- **Deploy (Render)**: a workflow at `.github/workflows/deploy-render.yml` triggers on pushes to `main` and will build the project then call the Render Deploys API to trigger a deploy.
+
+Required repository secrets for Render deploy:
+
+- `RENDER_SERVICE_ID` — your Render service ID (e.g. `srv-xxxxx`).
+- `RENDER_API_KEY` — a Render API key with deploy permissions.
+
+Add secrets in your repository: `Settings` → `Secrets and variables` → `Actions` → `New repository secret`.
+
+Quick local setup (Windows / macOS / Linux):
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+npm ci
+npm run dev
+php artisan migrate
+# Start dev server (optional)
+php artisan serve --host=0.0.0.0 --port=8000
+```
+
+When the Render secrets are added, pushing to `main` will trigger a build and a deploy request to Render automatically.
+
+If you want, I can add a short `DEPLOY.md` with step-by-step Render setup or create workflows for other platforms (DigitalOcean, Heroku, VPS). Tell me which one next.
+

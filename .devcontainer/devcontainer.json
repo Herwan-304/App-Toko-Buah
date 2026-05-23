@@ -1,0 +1,13 @@
+{
+  "name": "Toko-Buah Devcontainer",
+  "image": "mcr.microsoft.com/devcontainers/php:8.2",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "18"
+    },
+    "ghcr.io/devcontainers/features/composer:1": {}
+  },
+  "postCreateCommand": "composer install --no-interaction --prefer-dist && npm ci && npm run build || true",
+  "forwardPorts": [5173, 8000],
+  "remoteUser": "vscode"
+}
