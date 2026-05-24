@@ -20,7 +20,30 @@ This document explains how to configure deployment for this Laravel + React app 
    - `RENDER_SERVICE_ID` — the service ID for your Render service (e.g. `srv-xxxxx`).
    - `RENDER_API_KEY` — the API key you created.
 
-When these secrets are set, pushes to `main` will trigger the `deploy-render.yml` workflow which triggers a deploy via the Render API.
+5. Set Render environment variables for the app:
+   - `APP_ENV=production`
+   - `APP_DEBUG=false`
+   - `APP_URL=https://your-domain.com`
+   - `DB_CONNECTION=mysql`
+   - `DB_HOST=localhost`
+   - `DB_PORT=3306`
+   - `DB_DATABASE=your_database`
+   - `DB_USERNAME=your_username`
+   - `DB_PASSWORD=your_password`
+   - `SESSION_DRIVER=database`
+   - `CACHE_STORE=database`
+   - `QUEUE_CONNECTION=database`
+   - `FILESYSTEM_DISK=local`
+   - `MAIL_MAILER=log`
+   - `VITE_APP_NAME="App Toko Buah"`
+
+6. Generate `APP_KEY` locally and save it to Render env:
+   ```bash
+   php artisan key:generate --show
+   ```
+   Copy the generated value and set it as `APP_KEY` in Render.
+
+When these secrets and env vars are set, pushes to `main` will trigger the `deploy-render.yml` workflow which triggers a deploy via the Render API.
 
 ## VPS / SSH (rsync)
 
