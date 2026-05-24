@@ -24,12 +24,6 @@ This document explains how to configure deployment for this Laravel + React app 
    - `APP_ENV=production`
    - `APP_DEBUG=false`
    - `APP_URL=https://your-domain.com`
-   - `DB_CONNECTION=mysql`
-   - `DB_HOST=localhost`
-   - `DB_PORT=3306`
-   - `DB_DATABASE=your_database`
-   - `DB_USERNAME=your_username`
-   - `DB_PASSWORD=your_password`
    - `SESSION_DRIVER=database`
    - `CACHE_STORE=database`
    - `QUEUE_CONNECTION=database`
@@ -37,7 +31,25 @@ This document explains how to configure deployment for this Laravel + React app 
    - `MAIL_MAILER=log`
    - `VITE_APP_NAME="App Toko Buah"`
 
-6. Generate `APP_KEY` locally and save it to Render env:
+6. Choose a database provider in Render and set database env vars:
+
+   ### MySQL example
+   - `DB_CONNECTION=mysql`
+   - `DB_HOST=localhost`
+   - `DB_PORT=3306`
+   - `DB_DATABASE=your_database`
+   - `DB_USERNAME=your_username`
+   - `DB_PASSWORD=your_password`
+
+   ### PostgreSQL example
+   - `DB_CONNECTION=pgsql`
+   - `DB_HOST=localhost`
+   - `DB_PORT=5432`
+   - `DB_DATABASE=your_database`
+   - `DB_USERNAME=your_username`
+   - `DB_PASSWORD=your_password`
+
+7. Generate `APP_KEY` locally and save it to Render env:
    ```bash
    php artisan key:generate --show
    ```
